@@ -5,7 +5,7 @@ Engineer), GTM Operations and GTM Strategy jobs across the US,
 Europe and Australia.** Every role that appears becomes one GitHub issue in this
 repo, so the
 [issue list](https://github.com/mariellecamba-gtm/gtm-jobs-feed/issues) *is* the
-job board. It updates itself every Monday and there is nothing to sign up for.
+job board. It updates itself every day and there is nothing to sign up for.
 
 ### 👉 [Browse the open GTM Engineer roles](https://github.com/mariellecamba-gtm/gtm-jobs-feed/issues)
 
@@ -56,13 +56,13 @@ the role, the region, the company size band, and links the original job post.
 
 Issues are never closed automatically, so the list is cumulative rather than a
 snapshot of what is live today. Treat the linked posting as the source of truth
-for whether a role is still open, and sort by newest to see this week's.
+for whether a role is still open, and sort by newest to see today's.
 
 ---
 
 ## How it works
 
-Every **Monday at 06:00 UTC** ([`.github/workflows/daily.yml`](.github/workflows/daily.yml)) GitHub Actions runs
+Every **day at 06:00 UTC** ([`.github/workflows/daily.yml`](.github/workflows/daily.yml)) GitHub Actions runs
 [`scripts/run.mjs`](scripts/run.mjs) (with a 14:00 UTC backup if the morning run never fetched), which:
 
 1. Searches Blitz `/v2/jobs/search` for the GTM title strings (GTM Engineer, Go To Market
@@ -124,8 +124,8 @@ repo for email alerts is free too.
 
 ### How often does it update?
 
-Every Monday at 06:00 UTC. It looks back seven days, so nothing in that window
-is missed.
+Every day at 06:00 UTC. It looks back over yesterday and today, and after a
+missed day it reaches back to the last good run, so nothing is skipped.
 
 ### Which regions does it cover?
 

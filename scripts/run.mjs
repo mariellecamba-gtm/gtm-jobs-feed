@@ -1,7 +1,7 @@
 // GTM Jobs Feed — GitHub-native runtime.
 // Finds GTM Engineer / Go-To-Market Engineer / GTM Operations / GTM Strategy roles (exact titles only)
 // (US, EU, AU) at companies of ANY size and opens ONE GitHub issue per new job post with its points
-// of contact. Runs weekly on GitHub Actions (see .github/workflows/daily.yml). Node 20+, zero dependencies.
+// of contact. Runs daily on GitHub Actions (see .github/workflows/daily.yml). Node 20+, zero dependencies.
 //
 // Job search: Blitz POST /v2/jobs/search (free/unlimited on our plan).
 // Contacts: GetLeads colleagues-by-domain first, Prospeo /search-person if that misses.
@@ -10,7 +10,7 @@
 //
 // Env: BLITZ_API_KEY (required); GETLEADS_API_KEY, PROSPEO_API_KEY (contacts — at least one);
 // GITHUB_TOKEN + GITHUB_REPOSITORY (Actions).
-// Optional: RECENT_DAYS (default 7), MAX_ISSUES (default 40), MAX_PAGES (default 20), DRY_RUN=1.
+// Optional: RECENT_DAYS (default 2), MAX_ISSUES (default 40), MAX_PAGES (default 20), DRY_RUN=1.
 
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -36,7 +36,7 @@ const ROLE_FAMILIES = [
 ];
 const titleFamily = (t) => ROLE_FAMILIES.find((f) => f.re.test(t ?? ""))?.label ?? "";
 
-// MAX_ISSUES caps a week, so the order decides which jobs get filed: GTM Engineer, then Ops, then Strategy.
+// MAX_ISSUES caps a run, so the order decides which jobs get filed: GTM Engineer, then Ops, then Strategy.
 const FAMILY_RANK = { "GTM Engineer": 0, "GTM Operations": 1, "GTM Strategy": 2 };
 const jobRank = (title) => FAMILY_RANK[titleFamily(title)] ?? 9;
 
@@ -68,7 +68,9 @@ const SMALL_SIZES = new Set(["1-10", "11-50", "51-200"]);
 const MID_SIZES = new Set(["201-500", "501-1000"]);
 const ENTERPRISE_SIZES = new Set(["1001-5000", "5001-10000", "10001+"]);
 
-let RECENT_DAYS = Number(process.env.RECENT_DAYS || 7);
+// 2 days = yesterday plus today so far. Daily since 2026-12-10: the weekly run found 44-70 companies
+// and filed only MAX_ISSUES (40), and the rest aged out before the next Monday. seen.json dedupes the overlap.
+let RECENT_DAYS = Number(process.env.RECENT_DAYS || 2);
 const MAX_ISSUES = Number(process.env.MAX_ISSUES || 40);
 const MAX_PAGES = Number(process.env.MAX_PAGES || 20);
 const MAX_DMS = 3;
@@ -466,18 +468,15 @@ async function main() {
   const seen = await loadSeen();
   const today = new Date().toISOString().slice(0, 10);
 
-  // Monday has a primary and a backup cron, Tue-Fri a catch-up cron each. All of them stand
-  // down once this week (Monday UTC onward) has a successful fetch, so a good Monday costs
-  // 0 API requests for the rest of the week and a failed one is retried the next day.
+  // Every day has a primary and a backup cron. The backup stands down once today (UTC) has a
+  // successful fetch, so a good primary costs it 0 API requests, and a failed one is retried
+  // later the same day.
   if (process.env.GITHUB_EVENT_NAME === "schedule") {
-    const d = new Date();
-    const monday = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 6) % 7)))
-      .toISOString().slice(0, 10);
-    if (seen.lastOkRun && seen.lastOkRun >= monday) {
-      console.log(`skipped: this week already fetched successfully (lastOkRun=${seen.lastOkRun}) — 0 API requests made`);
+    if (seen.lastOkRun && seen.lastOkRun >= today) {
+      console.log(`skipped: today already fetched successfully (lastOkRun=${seen.lastOkRun}) — 0 API requests made`);
       return;
     }
-    // Missed weeks: widen the lookback to reach back to the last good fetch (capped at 21 days).
+    // Missed days: widen the lookback to reach back to the last good fetch (capped at 21 days).
     // Already-filed jobs and companies are skipped via seen.json, so the overlap is harmless.
     const since = seen.lastOkRun ? Math.ceil((Date.now() - Date.parse(seen.lastOkRun)) / 86400_000) + 1 : 0;
     if (since > RECENT_DAYS) {
