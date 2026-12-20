@@ -55,8 +55,8 @@ jobs:
         if: ${{ always() && !inputs.dry_run }}
         run: |
           date -u +"last run: %Y-%m-%dT%H:%M:%SZ (${{ job.status }})" > last-run.txt
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "mariellecamba-gtm"
+          git config user.email "mariellecamba-gtm@users.noreply.github.com"
           git add last-run.txt state/seen.json
           git diff --staged --quiet || git commit -m "chore: update run state [skip ci]"
           git push
