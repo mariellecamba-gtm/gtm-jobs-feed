@@ -1,6 +1,6 @@
 {
-  "updatedAt": "52759789991",
-  "lastOkRun": "2026-12-30",
+  "updatedAt": "52975236317",
+  "lastOkRun": "2026-12-31",
   "quotaResetAt": "",
   "jobIds": [
     "4253834974",
@@ -31,6 +31,7 @@
     "4407089211",
     "4407597933",
     "4407630647",
+    "4408018113",
     "4410289633",
     "4410649149",
     "4412946245",
@@ -1015,6 +1016,7 @@
     "4505101866",
     "4505110661",
     "4505202858",
+    "4505383164",
     "4505811685",
     "4505967219",
     "4505969344",
@@ -1025,7 +1027,9 @@
     "4506858019",
     "4506867684",
     "4506876000",
-    "4507315431"
+    "4507315431",
+    "4507380524",
+    "4507574832"
   ],
   "companies": [
     "delight.ai",
@@ -1438,6 +1442,7 @@
     "https://www.linkedin.com/company/kadencetalent",
     "https://www.linkedin.com/company/kaiser-permanente",
     "https://www.linkedin.com/company/kana-intelligence",
+    "https://www.linkedin.com/company/karomia",
     "https://www.linkedin.com/company/kercustalentos",
     "https://www.linkedin.com/company/kernelai",
     "https://www.linkedin.com/company/kiss-products",
@@ -1724,6 +1729,7 @@
     "https://www.linkedin.com/company/software-toolbox",
     "https://www.linkedin.com/company/sourceco-deal-generation",
     "https://www.linkedin.com/company/spacex",
+    "https://www.linkedin.com/company/speakup-doing-right-made-easy",
     "https://www.linkedin.com/company/speechifyinc",
     "https://www.linkedin.com/company/spread-ai",
     "https://www.linkedin.com/company/sps-commerce",
@@ -1824,6 +1830,7 @@
     "https://www.linkedin.com/company/valsservices",
     "https://www.linkedin.com/company/vanta-security",
     "https://www.linkedin.com/company/vapi-ai",
+    "https://www.linkedin.com/company/vectify",
     "https://www.linkedin.com/company/vega-security-io",
     "https://www.linkedin.com/company/velox",
     "https://www.linkedin.com/company/venn-city",
@@ -1863,6 +1870,7 @@
     "https://www.linkedin.com/company/wolters-kluwer",
     "https://www.linkedin.com/company/wordbricks",
     "https://www.linkedin.com/company/workflows-io",
+    "https://www.linkedin.com/company/workmotionglobal",
     "https://www.linkedin.com/company/workwhilehq",
     "https://www.linkedin.com/company/xecurrencyauthority",
     "https://www.linkedin.com/company/yellow-tech-ai",
